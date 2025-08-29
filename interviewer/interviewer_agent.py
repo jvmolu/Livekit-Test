@@ -21,7 +21,6 @@ class InterviewerAgent(Agent):
             "behavioral": 5 * 60,
             "conclusion": 3 * 60,
         }
-        self._chat_ctx: ChatContext = None # Will be set in on_enter
 
     async def on_enter(self, ctx: JobContext):
         self._chat_ctx = self.chat_ctx # Store chat context for later use

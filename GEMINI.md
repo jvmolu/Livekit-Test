@@ -1,4 +1,3 @@
-
 # LiveKit Agents Learnings
 
 This file documents my learnings about the LiveKit Agents framework.
@@ -43,7 +42,7 @@ The LiveKit interviewer agent project is now complete, fulfilling the requiremen
     3.  **Behavioral Questions Phase**: Asks behavioral questions.
     4.  **Conclusion Phase**: Wraps up the interview, asks for user questions, and explains next steps.
 -   **Enhanced Tools**: Added `get_remaining_interview_time` and `get_remaining_phase_time` tools for the agent to use internally.
--   **Semantic Turn Detection**: Integrated `livekit-plugins-turn-detector` and Google STT to enable natural conversation flow by accurately detecting when the user has finished speaking. This replaces fixed `asyncio.sleep` calls with `self.session.wait_for_user_turn()`.
+-   **Semantic Turn Detection**: Integrated `livekit-plugins-turn-detector` and Deepgram STT to enable natural conversation flow by accurately detecting when the user has finished speaking. This replaces fixed `asyncio.sleep` calls with `self.session.wait_for_user_turn()`.
 
 ## How to Run
 
@@ -53,11 +52,11 @@ To run the interviewer agent:
     ```bash
     cd C:\Users\anmol\Desktop\Coding\LiveKitProjects\Vision\interviewer
     ```
-2.  **Install dependencies**: You will need to install `livekit-agents`, `python-dotenv`, and `livekit-plugins` (specifically for Google and Turn Detector). You can use the `requirements.txt` from the main `Vision` directory as a reference, or install them directly:
+2.  **Install dependencies**: You will need to install `livekit-agents`, `python-dotenv`, and `livekit-plugins` (specifically for Deepgram and Turn Detector).
     ```bash
-    pip install "livekit-agents[google]" "livekit-plugins-turn-detector"
+    pip install "livekit-agents" "livekit-plugins-deepgram" "livekit-plugins-turn-detector"
     ```
-3.  **Run the agent**: Make sure your LiveKit server is running and accessible via the `LIVEKIT_URL` in your `.env` file.
+3.  **Run the agent**: Make sure your LiveKit server is running and accessible via the `LIVEKIT_URL` in your `.env` file. Make sure you have a Deepgram API key set as `DEEPGRAM_API_KEY` in your environment variables or `.env` file.
     ```bash
     python main.py
     ```
