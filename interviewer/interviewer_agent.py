@@ -22,7 +22,7 @@ class InterviewerAgent(Agent):
             "conclusion": 3 * 60,
         }
 
-    async def on_enter(self, ctx: JobContext):
+    async def on_enter(self):
         self._chat_ctx = self.chat_ctx # Store chat context for later use
         await self._send_message(INTERVIEW_SESSION_PROMPT)
         asyncio.ensure_future(self._run_interview_flow())
