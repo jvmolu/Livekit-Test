@@ -35,6 +35,5 @@ pip-wheel-metadata/
 dist/
 build/
 
-# LiveKit specific
-livekit-interviewer/
-# tuesday/
+# Other projects
+livkit-recruitment-agent/
